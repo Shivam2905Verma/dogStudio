@@ -1,0 +1,240 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  color: white;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  width: 100%;
+}
+
+main {
+  position: relative;
+}
+
+section {
+  min-height: 100vh;
+  position: relative;
+  z-index: 3;
+}
+
+#canvas::after {
+  content: "";
+  height: 100%;
+  width: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: -1;
+  background-image: url(/backgroundImage/background-xl.png);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  transition: all 0.3s linear;
+}
+
+.images {
+  position: fixed;
+  height: 100%;
+  width: 100%;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  background-color: #15151b;
+
+  img {
+    position: absolute;
+    opacity: 0;
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+    transition: all 0.3s linear;
+  }
+}
+
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 3rem 2.5rem;
+
+  .logo {
+    width: 7rem;
+    svg {
+      width: 100%;
+    }
+  }
+
+  .navMid {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem;
+    color: white;
+
+    .ri-arrow-right-s-line {
+      color: red;
+    }
+  }
+
+  .ri-menu-3-line {
+    color: white;
+    font-size: 1.5rem;
+  }
+}
+
+.sec1main {
+  display: flex;
+  height: 85vh;
+
+  .left {
+    flex: 1;
+    padding-top: 6rem;
+    display: flex;
+    justify-content: end;
+    h1 {
+      line-height: 0.9;
+      width: 19rem;
+      font-size: 7rem;
+      text-align: end;
+    }
+  }
+  .right {
+    padding-left: 12rem;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: end;
+    gap: 2rem;
+    .rightFirst {
+      font-size: 1.3rem;
+      color: #fcfcfc;
+    }
+
+    .rightsecond {
+      font-size: 0.9rem;
+      color: #747ba1;
+    }
+  }
+}
+
+.forSpace {
+  height: 27vh;
+}
+
+.sect2Container {
+  padding: 0rem 14rem;
+
+  .sect2ContainerHeading {
+    margin-left: 15rem;
+    opacity: 0.5;
+  }
+
+  .titleAndDate {
+    display: flex;
+    justify-content: start;
+    gap: 6rem;
+    margin-top: 2rem;
+    opacity: 0.5;
+    cursor: pointer;
+    text-align: start;
+
+    p {
+      margin-top: 1.5rem;
+      width: 10rem;
+      text-align: end;
+    }
+
+    .titleAndDateH1 {
+      text-align: start;
+      width: 100%;
+
+      h1 {
+        font-weight: 100;
+        font-size: 4.5rem;
+      }
+    }
+  }
+
+  .titleAndDate:hover {
+    opacity: 1;
+  }
+}
+
+main:has(.section2 .titleAndDate:hover) #canvas::after {
+  opacity: 0;
+}
+
+main:has(.section2 .titleAndDate[img-title="Tomorrowland"]:hover)
+  #tommorowland {
+  opacity: 1;
+  background-color: #091026;
+}
+
+main:has(.section2 .titleAndDate[img-title="Navy-Pier"]:hover) #navy-pier {
+  opacity: 1;
+  background-color: #030627;
+}
+main:has(.section2 .titleAndDate[img-title="MSI-Chicago"]:hover) #msi-chicago {
+  opacity: 1;
+  background-color: #040f27;
+}
+main:has(.section2 .titleAndDate[img-title="Phone"]:hover) #phone {
+  opacity: 1;
+  background-color: #152037;
+}
+main:has(.section2 .titleAndDate[img-title="KIKK"]:hover) #kikk {
+  opacity: 1;
+  background-color: #0b1074;
+}
+main:has(.section2 .titleAndDate[img-title="Kennedy"]:hover) #kennedy {
+  opacity: 1;
+  background-color: #0a2534;
+}
+main:has(.section2 .titleAndDate[img-title="Opera"]:hover) #opera {
+  opacity: 1;
+  background-color: #7b0a0b;
+}
+
+.section3 {
+  position: relative;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  margin-inline: 15rem;
+  padding-block: 7rem;
+}
+
+.sec3Containerleft {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: start;
+  font-size: 2.5rem;
+  color: white;
+}
+
+.sec3Containerright {
+  position: relative;
+  z-index: 3;
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 3rem;
+  margin-right: 9rem;
+}
+
+.sec3Containerright p {
+  width: 13rem;
+  color: #777da2;
+  font-weight: 300;
+}
